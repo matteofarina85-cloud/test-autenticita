@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  font-family: var(--font-sans);
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1rem;
+  background: transparent;
+}
+
+.question {
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+}
+
+.question-title {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: var(--color-text-primary);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.option:hover {
+  background: var(--color-background-secondary);
+  border-color: var(--color-border-secondary);
+}
+
+.option input[type="radio"] {
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+.option label {
+  cursor: pointer;
+  flex: 1;
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.btn {
+  width: 100%;
+  padding: 12px 24px;
+  margin-top: 1.5rem;
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  background: var(--color-background-secondary);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.result {
+  display: none;
+  padding: 1.5rem;
+  background: var(--color-background-info);
+  border: 0.5px solid var(--color-border-info);
+  border-radius: var(--border-radius-lg);
+  margin-top: 2rem;
+}
+
+.result.show {
+  display: block;
+}
+
+.result-score {
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--color-text-info);
+  margin-bottom: 8px;
+}
+
+.result-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-text-info);
+  margin-bottom: 12px;
+}
+
+.result-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-info);
+  margin-bottom: 16px;
+}
+
+.result-action {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-info);
+  padding: 8px 0;
+  border-top: 0.5px solid var(--color-border-info);
+  margin-top: 12px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin: 0 0 8px 0;
+}
+
+.header p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>☕ Quanto sei autentico?</h1>
+  <p>Test del Caffè del Lunedì #2</p>
+</div>
+
+<form id="testForm">
+  <div class="question">
+    <div class="question-title">1. Quando qualcuno ti chiede "come stai?", cosa rispondi?</div>
+    <div class="options">
+      <div class="option">
+        <input type="radio" name="q1" value="1" id="q1a">
+        <label for="q1a">"Bene" (anche se non è vero)</label>
+      </div>
+      <div class="option">
+        <input type="radio" name="q1" value="3" id="q1b">
+        <label for="q1b">Dipende da chi me lo chiede</label>
+      </div>
+      <div class="option">
+        <input type="radio" name="q1" value="5" id="q1c">
+        <label for="q1c">Sempre la verità</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">2. Cambi il tuo comportamento in base a chi hai davanti?</div>
+    <div class="options">
+      <div class="option">
+        <input type="radio" name="q2" value="1" id="q2a">
+        <label for="q2a">Sempre, mi adatto</label>
+      </div>
+      <div class="option">
+        <input type="radio" name="q2" value="3" id="q2b">
+        <label for="q2b">A volte</label>
+      </div>
+      <div class="option">
+        <input type="radio" name="q2" value="5" id="q2c">
+        <label for="q2c">Mai, sono sempre me stesso/a</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">3. Hai paura di dire "no"?</div>
+    <div class="options">
+      <div class="option">
+        <input type="radio" name="q3" value="1" id="q3a">
+        <label for="q3a">Sì, quasi sempre</label>
+      </div>
+      <div class="option">
+        <input type="radio" name="q3" value="3" id="q3b">
+        <label for="q3b">Dipende</label>
+      </div>
+      <div class="option">
+        <input type="radio" name="q3" value="5" id="q3c">
+        <label for="q3c">No, dico no quando serve</label>
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn">Scopri il tuo livello di autenticità</button>
+</form>
+
+<div id="result" class="result">
+  <div class="result-score" id="scoreDisplay"></div>
+  <div class="result-title" id="resultTitle"></div>
+  <div class="result-description" id="resultDescription"></div>
+  <div class="result-action" id="resultAction"></div>
+</div>
+
+<script>
+document.getElementById('testForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const q1 = document.querySelector('input[name="q1"]:checked');
+  const q2 = document.querySelector('input[name="q2"]:checked');
+  const q3 = document.querySelector('input[name="q3"]:checked');
+  
+  if (!q1 || !q2 || !q3) {
+    alert('Per favore rispondi a tutte le domande!');
+    return;
+  }
+  
+  const score = parseInt(q1.value) + parseInt(q2.value) + parseInt(q3.value);
+  
+  let title, description, action;
+  
+  if (score <= 5) {
+    title = "Maschera sociale (3-5 punti)";
+    description = "Stai vivendo per gli altri, non per te. Nascondi chi sei davvero per paura del giudizio. La tua autenticità è sepolta sotto le aspettative altrui.";
+    action = "💪 Azione per questa settimana: Prova a dire UNA verità scomoda. Una sola. Vedi cosa succede. Magari il mondo non crolla come pensi.";
+  } else if (score <= 9) {
+    title = "In equilibrio (6-9 punti)";
+    description = "Sei a metà strada. A volte mostri chi sei davvero, altre volte indossi una maschera. Hai ancora paura del rifiuto, ma stai lavorando su te stesso/a.";
+    action = "💪 Azione per questa settimana: Scegli UN momento per essere completamente te stesso/a. Senza filtri. Solo uno. E osserva come ti senti dopo.";
+  } else if (score <= 11) {
+    title = "Autentico cauto (10-11 punti)";
+    description = "Sei sulla strada giusta! Mostri chi sei nella maggior parte delle situazioni, ma a volte ti trattieni ancora. L'autenticità non è ancora totale, ma ci stai arrivando.";
+    action = "💪 Azione per questa settimana: Identifica quella UNA situazione in cui ancora fingi. E prova a mostrarti per chi sei davvero. Anche lì.";
+  } else if (score <= 13) {
+    title = "Autenticità solida (12-13 punti)";
+    description = "Complimenti! Sei autentico/a nella maggior parte delle situazioni. Non hai paura di mostrarti per chi sei. Le persone ti conoscono davvero, non solo la tua maschera.";
+    action = "💪 Azione per questa settimana: Continua così. Ma ricorda: autenticità non è licenza di essere stronzo/a. C'è differenza tra onestà e mancanza di tatto. Mantieni il cuore aperto mentre sei vero/a.";
+  } else {
+    title = "Autenticità totale (14-15 punti)";
+    description = "Wow! Sei completamente autentico/a. Non fingi mai. Dici no quando serve. Non cambi per gli altri. Sei te stesso/a sempre. Questo è raro e prezioso.";
+    action = "💪 Nota importante: Assicurati che la tua autenticità sia accompagnata da empatia. L'autenticità senza gentilezza può diventare arroganza. Ma se hai entrambe, sei un esempio per gli altri.";
+  }
+  
+  document.getElementById('scoreDisplay').textContent = score + "/15";
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultDescription').textContent = description;
+  document.getElementById('resultAction').textContent = action;
+  document.getElementById('result').classList.add('show');
+  
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+</script>
+
+</body>
+</html>
